@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "license-to-chill"
+version = "0.1.0"
+description = "Unbothered IP paralegal in sunglasses: deterministic SPDX, lockfile, AI card, and provenance triage before you ship."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Himanshu Tripathi" }]
+keywords = ["spdx", "license-compliance", "sbom", "model-card", "ai-agent-skill", "python-cli"]
+
+[project.urls]
+Homepage = "https://github.com/himanshu5trpth/license-to-chill"
+Repository = "https://github.com/himanshu5trpth/license-to-chill"
+Issues = "https://github.com/himanshu5trpth/license-to-chill/issues"
+
+[project.scripts]
+licheck = "licheck:main"
+
+[tool.setuptools]
+package-dir = { "" = "license-to-chill/scripts" }
+py-modules = ["licheck"]
+packages = ["engine"]

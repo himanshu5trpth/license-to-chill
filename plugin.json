@@ -1,0 +1,18 @@
+{
+  "name": "license-to-chill",
+  "displayName": "License to Chill",
+  "version": "0.1.0",
+  "description": "Deterministic SPDX, lockfile, vendor, font sidecar, and AI model/dataset card license triage with evidence-linked draft THIRD_PARTY_NOTICES.md.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "homepage": "https://github.com/himanshu5trpth/license-to-chill",
+  "repository": "https://github.com/himanshu5trpth/license-to-chill",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Run /licheck demo to audit the bundled mixed-ai-release fixture and open the Distribution Clearance Vault",
+    "Audit this repository for commercial-closed distribution conflicts and park UNKNOWN licenses for review",
+    "Generate an evidence-linked draft THIRD_PARTY_NOTICES.md without touching the existing LICENSE file"
+  ]
+}

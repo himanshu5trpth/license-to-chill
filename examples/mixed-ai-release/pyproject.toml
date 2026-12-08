@@ -1,0 +1,7 @@
+[project]
+name = "mixed-ai-release"
+version = "0.2.0"
+description = "Sample AI bundle mixing permissive code, dual-licensed vendor code, non-commercial cards, and mystery utilities."
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = []

@@ -1,0 +1,113 @@
+$ licheck --version
+License to Chill (licheck) 0.1.0
+
+$ licheck doctor
+License to Chill (licheck) doctor:
+  tool: License to Chill
+  alias: licheck
+  version: 0.1.0
+  python: 3.11.18
+  platform: Windows-10-10.0.26300-SP0
+  stdlib_core: ready (zero third-party runtime dependencies)
+  optional_pyyaml: not installed (built-in YAML frontmatter parser active)
+  optional_scancode: not installed (built-in SPDX fingerprinter + --scancode-json importer active)
+  examples_dir: C:\Users\himan\PycharmProjects\Here I make my Skills\license-to-chill\license-to-chill\examples
+  disclaimer: Deterministic SPDX and provenance triage only (NOT formal legal advice). Consult qualified legal counsel before making binding distribution decisions.
+
+$ licheck policy examples/clean-permissive-pkg --target commercial-closed --quiet
+[PASS] License to Chill (licheck) target=commercial-closed total=3 pass=3 warn=0 fail=0 unknown=0
+
+$ licheck demo --target commercial-closed --verbose
+=== License to Chill (licheck) v0.1.0 - Distribution Clearance Triage ===
+Command:    demo
+Target:     commercial-closed
+Root:       C:\Users\himan\PycharmProjects\Here I make my Skills\license-to-chill\license-to-chill\examples\mixed-ai-release
+Status:     [FAIL] Release Blocked (1 policy conflict(s), 2 UNKNOWN)
+Counsel:    Put the release tag down. At least one component failed target policy or stayed UNKNOWN.
+Disclaimer: Deterministic SPDX and provenance triage only (NOT formal legal advice). Consult qualified legal counsel before making binding distribution decisions.
+
+Inventory Counts:
+  Total components: 7
+  PASS:             4
+  WARNING:          0
+  FAIL:             1
+  UNKNOWN:          2
+
+Checks Taxonomy:
+  - inventory_scan       [PASS]
+  - spdx_detection       [WARNING]
+  - policy_evaluation    [FAIL]
+  - unknown_gate         [FAIL]
+  - notices_draft        [PASS]
+  - scancode_import      [NOT_RUN]
+
+Discovered Components (7):
+  [PASS   ] fast_tokenizer           MIT OR Apache-2.0    (vendor, reuse_header) <- vendor/fast_tokenizer/LICENSE
+  [UNKNOWN] mystery_helper           UNKNOWN              (vendor, none) <- vendor/mystery_helper/README.md
+  [PASS   ] fonts/OFL.txt            OFL-1.1              (font, license_text) <- assets/fonts/OFL.txt
+  [FAIL   ] chill-eval-corpus        CC-BY-NC-4.0         (ai-dataset, yaml_frontmatter) <- DATASET_CARD.md
+  [UNKNOWN] chill-embed-7b-custom    UNKNOWN              (ai-model, yaml_frontmatter) <- MODEL_CARD.md
+  [PASS   ] mixed-ai-release-ui      MIT                  (node, manifest) <- package.json
+  [PASS   ] mixed-ai-release         Apache-2.0           (python, manifest) <- pyproject.toml
+
+Policy Findings (7):
+  [PASS   ] POL-006 fast_tokenizer (MIT OR Apache-2.0) @ vendor/fast_tokenizer/LICENSE: Dual-license OR expression satisfied for 'commercial-closed': Permissive/attribution license MIT clears target 'commercial-closed'.
+           Remediation: Retain copyright and license text in THIRD_PARTY_NOTICES.md.
+  [FAIL   ] POL-003 mystery_helper (UNKNOWN) @ vendor/mystery_helper/README.md: License 'UNKNOWN' is unknown or unverified; automatic clearance blocked.
+           Remediation: Inspect upstream repository or vendor files, add an explicit SPDX tag/LICENSE file, or exclude the component.
+  [PASS   ] POL-006 fonts/OFL.txt (OFL-1.1) @ assets/fonts/OFL.txt: Font license OFL-1.1 permits bundling when fonts are not sold standalone and reserved names are respected.
+           Remediation: Include OFL.txt in THIRD_PARTY_NOTICES.md and keep font files intact.
+  [FAIL   ] POL-002 chill-eval-corpus (CC-BY-NC-4.0) @ DATASET_CARD.md: Card restriction 'non-commercial' prohibits distribution under 'commercial-closed'.
+           Remediation: Obtain a commercial license from the model/dataset author or restrict target to 'academic-noncommercial'.
+  [FAIL   ] POL-002 chill-embed-7b-custom (UNKNOWN) @ MODEL_CARD.md: Card restriction 'non-commercial' prohibits distribution under 'commercial-closed'.
+           Remediation: Obtain a commercial license from the model/dataset author or restrict target to 'academic-noncommercial'.
+  [PASS   ] POL-006 mixed-ai-release-ui (MIT) @ package.json: Permissive/attribution license MIT clears target 'commercial-closed'.
+           Remediation: Retain copyright and license text in THIRD_PARTY_NOTICES.md.
+  [PASS   ] POL-006 mixed-ai-release (Apache-2.0) @ pyproject.toml: Permissive/attribution license Apache-2.0 clears target 'commercial-closed'.
+           Remediation: Retain copyright and license text in THIRD_PARTY_NOTICES.md.
+
+Paralegal Desk Notes:
+  * Deterministic SPDX and provenance triage only (NOT formal legal advice). Consult qualified legal counsel before making binding distribution decisions.
+
+$ licheck notices examples/mixed-ai-release --notices-out THIRD_PARTY_NOTICES.md --dry-run
+=== License to Chill (licheck) v0.1.0 - Distribution Clearance Triage ===
+Command:    notices
+Target:     commercial-closed
+Root:       C:\Users\himan\PycharmProjects\Here I make my Skills\license-to-chill\license-to-chill\examples\mixed-ai-release
+Status:     [FAIL] Release Blocked (1 policy conflict(s), 2 UNKNOWN)
+Counsel:    Put the release tag down. At least one component failed target policy or stayed UNKNOWN.
+Disclaimer: Deterministic SPDX and provenance triage only (NOT formal legal advice). Consult qualified legal counsel before making binding distribution decisions.
+
+Inventory Counts:
+  Total components: 7
+  PASS:             4
+  WARNING:          0
+  FAIL:             1
+  UNKNOWN:          2
+
+Checks Taxonomy:
+  - inventory_scan       [PASS]
+  - spdx_detection       [WARNING]
+  - policy_evaluation    [FAIL]
+  - unknown_gate         [FAIL]
+  - notices_draft        [PASS]
+  - scancode_import      [NOT_RUN]
+
+Discovered Components (7):
+  [PASS   ] fast_tokenizer           MIT OR Apache-2.0    (vendor, reuse_header) <- vendor/fast_tokenizer/LICENSE
+  [UNKNOWN] mystery_helper           UNKNOWN              (vendor, none) <- vendor/mystery_helper/README.md
+  [PASS   ] fonts/OFL.txt            OFL-1.1              (font, license_text) <- assets/fonts/OFL.txt
+  [FAIL   ] chill-eval-corpus        CC-BY-NC-4.0         (ai-dataset, yaml_frontmatter) <- DATASET_CARD.md
+  [UNKNOWN] chill-embed-7b-custom    UNKNOWN              (ai-model, yaml_frontmatter) <- MODEL_CARD.md
+  [PASS   ] mixed-ai-release-ui      MIT                  (node, manifest) <- package.json
+  [PASS   ] mixed-ai-release         Apache-2.0           (python, manifest) <- pyproject.toml
+
+Policy Findings (3):
+  [FAIL   ] POL-003 mystery_helper (UNKNOWN) @ vendor/mystery_helper/README.md: License 'UNKNOWN' is unknown or unverified; automatic clearance blocked.
+  [FAIL   ] POL-002 chill-eval-corpus (CC-BY-NC-4.0) @ DATASET_CARD.md: Card restriction 'non-commercial' prohibits distribution under 'commercial-closed'.
+  [FAIL   ] POL-002 chill-embed-7b-custom (UNKNOWN) @ MODEL_CARD.md: Card restriction 'non-commercial' prohibits distribution under 'commercial-closed'.
+
+Notices Draft: THIRD_PARTY_NOTICES.md (dry-run, not written)
+
+$ licheck demo --format html --output assets/clearance-vault.html
+Wrote report to clearance-vault.html

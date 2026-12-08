@@ -1,0 +1,7 @@
+[project]
+name = "clean-permissive-pkg"
+version = "1.0.0"
+description = "Clean stdlib-only permissive Python package fixture."
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []

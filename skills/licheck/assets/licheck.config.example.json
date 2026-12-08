@@ -1,0 +1,6 @@
+{
+  "target": "commercial-closed",
+  "fail_on_conflict": false,
+  "notices_out": "THIRD_PARTY_NOTICES.md",
+  "format": "terminal"
+}
